@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домашнее задание 20</title>
+</head>
+<body>
+ 
+    <script>
+// Task 1
+function task1() {
+    const arr = [];
+    for (let i = 2; i <= 20; i += 2) {
+        arr.push(i);
+    }
+    return arr;
+}
+
+// Task 2
+function task2(arr) {
+    return arr.map((_, index) => index * 5);
+}
+
+// Task 3
+function task3(arr) {
+    return arr.reverse();
+}
+
+// Task 4
+function task4(num1, num2, num3) {
+    const arr = [num1, num2, num3];
+    let max = arr[0];
+    
+    for (let i = 1; i < arr.length; i++) {
+        if (arr[i] > max) {
+            max = arr[i];
+        }
+    }
+    
+    return arr.map(item => item / max);
+}
+
+// Task 5
+function task5() {
+    const arr = [];
+    for (let i = 1; i <= 35; i++) {
+        arr.push(i);
+    }
+    
+    const firstTen = arr.splice(0, 10);
+    return arr.concat(firstTen);
+}
+
+// Task 6
+function task6(arr) {
+    return arr.filter(item => Boolean(item));
+}
+
+// Task 7
+function getRandomArray(len) {
+    const arr = [];
+    for (let i = 0; i < len; i++) {
+        arr.push(Math.random());
+    }
+    return arr;
+}
+
+// Task 8
+function task8(arr) {
+    const sum = arr.reduce((acc, curr) => acc + curr, 0);
+    const average = sum / arr.length;
+    return arr.filter(item => item > average);
+}
+
+// Task 9
+function task9(arr) {
+    const sorted = [...arr].sort((a, b) => a - b);
+    return [sorted[0], sorted[1]];
+}
+
+//Task 10
+function task10(arr1, arr2) {
+    const result = [];
+    const len = arr1.length;
+    
+    for (let i = 0; i < len; i++) {
+        result.push(arr1[i] + arr2[len - 1 - i]);
+    }
+    
+    return result;
+}
+
+let arr1 = task1();
+console.log('Task 1:', arr1);
+arr1 = task2(arr1);
+console.log('Task 2:', arr1);
+arr1 = task3(arr1);
+console.log('Task 3:', arr1);
+console.log('Task 4:', task4(10, 20, 30));
+console.log('Task 5:', task5());
+console.log('Task 6:', task6([0, 1, false, 2, '', 3, null, 4, undefined, 5]));
+console.log('Task 7:', getRandomArray(5));
+console.log('Task 8:', task8([1, 2, 3, 4, 5]));
+console.log('Task 9:', task9([5, 3, 8, 1, 9, 2]));
+console.log('Task 10:', task10([1, 2, 3], [4, 5, 6]));
+
+    </script>
+</body>
+</html>

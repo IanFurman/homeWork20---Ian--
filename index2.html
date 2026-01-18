@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домашнее задание 20</title>
+</head>
+<body>
+ 
+    <script>
+
+// Task 11
+function bubbleSort(arr) {
+    const n = arr.length;
+    const sortedArr = [...arr];
+    
+    for (let i = 0; i < n - 1; i++) {
+        for (let j = 0; j < n - 1 - i; j++) {
+            if (sortedArr[j] > sortedArr[j + 1]) {
+                [sortedArr[j], sortedArr[j + 1]] = [sortedArr[j + 1], sortedArr[j]];
+            }
+        }
+    }
+    
+    return sortedArr;
+}
+
+// Task 12
+function task12(arr) {
+    return arr.filter((item, index) => item % index === 0);
+}
+
+// Task 13
+function task13(n) {
+    const result = [];
+    for (let i = 1; i < n; i += 2) {
+        result.push(i);
+    }
+    return result;
+}
+
+// Task 14
+function task14(arr1, arr2) {
+    return arr1.filter(item => arr2.includes(item));
+}
+
+// Task 15
+function task15(arr) {
+    const positive = arr.filter(num => num > 0);
+    const negative = arr.filter(num => num < 0);
+    
+    if (positive.length === 1) {
+        return positive[0];
+    } else {
+        return negative[0];
+    }
+}
+
+// Task 16
+
+function task16(start, end) {
+    const result = [];
+    
+    for (let i = start; i <= end; i++) {
+        if (!i.toString().includes('5')) {
+            result.push(i);
+        }
+    }
+    
+    return {
+        array: result,
+        length: result.length
+    };
+}
+
+//Task 17
+function task17(arr) {
+    const sorted = arr.sort((a, b) => a - b);
+    return sorted[0] === sorted[1] ? sorted[sorted.length - 1] : sorted[0];
+}
+
+//Task 18
+function task18(n) {
+    let count = 0;
+    for (let i = 1; i <= n; i++) {
+        if (n % i === 0) {
+            count++;
+        }
+    }
+    return count;
+}
+
+// Task 19
+function task19(arr) {
+    return arr.sort((a, b) => a.length - b.length);
+}
+
+// Task 20
+function gimme(arr) {
+    const sorted = [...arr].sort((a, b) => a - b);
+    const middle = sorted[1];
+    return arr.indexOf(middle);
+}
+
+// Task 21
+function task21(num) {
+    return Math.ceil(num / 5) * 5;
+}
+
+//Task 22
+function task22(word) {
+    const indices = [];
+    for (let i = 0; i < word.length; i++) {
+        if (word[i] === word[i].toUpperCase() && word[i] !== word[i].toLowerCase()) {
+            indices.push(i);
+        }
+    }
+    return indices;
+}
+
+console.log('Task 12:', task12([22, -6, 32, 82, 9, 25]));
+console.log('Task 13:', task13(7));
+console.log('Task 14:', task14([1, 2, 3, 4], [3, 4, 5, 6]));
+console.log('Task 15:', task15([1, -1, 2, -2, 3]));
+console.log('Task 16:', task16(1, 9));
+console.log('Task 17:', task17([17, 17, 3, 17, 17, 17, 17]));
+console.log('Task 18:', task18(12));
+console.log('Task 19:', task19(["Telescopes", "Glasses", "Eyes", "Monocles"]));
+console.log('Task 20:', gimme([2, 3, 1]));
+console.log('Task 21:', task21(12));
+console.log('Task 22:', task22('CodEWaRs'));
+
+    </script>
+</body>
+</html>
